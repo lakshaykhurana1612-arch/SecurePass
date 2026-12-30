@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}SecurePass Dashboard{% endblock %}
+{% block content %}
+<h1>SecurePass Dashboard</h1>
+<p>Your passwords, organized.</p>
+<section class="stats">
+  <div><span>Saved passwords</span><strong id="count">–</strong></div>
+  <div><span>Security status</span><strong class="warn">Not encrypted</strong></div>
+</section>
+<h2>Menu</h2>
+<div class="row">
+  <button class="primary" data-open="gen">1. Generate Password</button>
+  <button class="primary" data-open="entry">2. Save Password</button>
+  <a class="btn" href="/vault">3. Show Passwords</a>
+  <button class="primary" id="saveRandom">4. Save Random Password</button>
+  <button class="danger" id="exit">5. Exit</button>
+</div>
+<h2>Recent passwords</h2>
+<div class="scroll"><table>
+  <thead><tr><th>Website</th><th>Password</th><th>Actions</th></tr></thead>
+  <tbody id="rows" data-limit="5"></tbody>
+</table></div>
+{% endblock %}

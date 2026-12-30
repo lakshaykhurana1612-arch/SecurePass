@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Password Vault – SecurePass{% endblock %}
+{% block content %}
+<h1>Password Vault</h1>
+<div class="row"><button class="primary" data-open="entry">Add password</button></div>
+<div class="scroll"><table>
+  <thead><tr><th>Website</th><th>Password</th><th>Actions</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table></div>
+{% endblock %}

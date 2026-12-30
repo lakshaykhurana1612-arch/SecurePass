@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}SecurePass{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<header class="top">
+  <button id="menu" aria-label="Open menu">☰</button>
+  <a class="brand" href="/">SecurePass</a>
+  <input id="search" type="search" placeholder="Search by website" aria-label="Search by website">
+  <a href="/settings">Settings</a>
+</header>
+<nav class="side" id="side">
+  <a href="/">Dashboard</a>
+  <button data-open="entry">Add Password</button>
+  <a href="/vault">Password Vault</a>
+  <button data-open="gen">Generator</button>
+  <a href="/settings">Settings</a>
+</nav>
+<main>
+  <p id="msg" role="status"></p>
+  {% block content %}{% endblock %}
+</main>
+
+<dialog id="entry">
+  <form id="entryForm">
+    <h2 id="entryTitle">Add password</h2>
+    <label>Website <input name="website" required></label>
+    <label>Password <input name="password" type="password" required autocomplete="new-password"></label>
+    <p class="error" id="formError" role="alert"></p>
+    <div class="row">
+      <button class="primary">Save password</button>
+      <button type="button" data-close>Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="gen">
+  <h2>Generate password</h2>
+  <output id="result"></output>
+  <p>Length: 8 characters</p>
+  <label class="check"><input type="checkbox" data-set="upper" checked> Uppercase</label>
+  <label class="check"><input type="checkbox" data-set="lower" checked> Lowercase</label>
+  <label class="check"><input type="checkbox" data-set="digits" checked> Numbers</label>
+  <label class="check"><input type="checkbox" data-set="symbols" checked> Symbols</label>
+  <div class="row">
+    <button class="primary" id="generate">Generate</button>
+    <button id="copyGen">Copy</button>
+    <button data-close>Close</button>
+  </div>
+  <p id="genMsg" role="status"></p>
+</dialog>
+<script src="{{ url_for('static', filename='js/securepass.js') }}"></script>
+</body>
+</html>
